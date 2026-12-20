@@ -31,7 +31,7 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v1.2.1 yayinla
+      - name: Release v1.2.2 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
-        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.2.1.apk && (gh release delete v1.2.1 --yes || true) && gh release create v1.2.1 gunluk-vird-v1.2.1.apk --title "Gunluk Vird v1.2.1" --notes "Mushaf duzeninde genis satir aralikli ve hareke karismayan Arapca okuma kutusu"
+        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.2.2.apk && (gh release delete v1.2.2 --yes || true) && gh release create v1.2.2 gunluk-vird-v1.2.2.apk --title "Gunluk Vird v1.2.2" --notes "Arapca satir araligi 3.15 olarak sabitlendi, hareke cakismasi giderildi"
