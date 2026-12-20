@@ -31,7 +31,7 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v1.1.1 yayinla
+      - name: Release v1.1.2 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
-        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.1.1.apk && (gh release delete v1.1.1 --yes || true) && gh release create v1.1.1 gunluk-vird-v1.1.1.apk --title "Gunluk Vird v1.1.1 (Mikrofon Izni Duzeltmesi)" --notes "Android calisma zamani mikrofon ve bildirim izni penceresi eklendi"
+        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.1.2.apk && (gh release delete v1.1.2 --yes || true) && gh release create v1.1.2 gunluk-vird-v1.1.2.apk --title "Gunluk Vird v1.1.2" --notes "Vird isaretcileri, tam metin Seyyidul Istigfar, Ayetel Kursi ve Salat-i Tefriciye"
