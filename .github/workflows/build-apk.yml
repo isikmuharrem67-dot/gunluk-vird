@@ -3,6 +3,8 @@ on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -29,8 +31,7 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gunluk-vird-apk
-          path: gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 30
+      - name: Release olarak yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird.apk && (gh release delete v1.0.0 --yes || true) && gh release create v1.0.0 gunluk-vird.apk --title "Gunluk Vird v1.0" --notes "Dogrudan indirilebilir Android APK"
