@@ -34,7 +34,7 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v1.3.0 yayinla
+      - name: Release v1.4.0 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
-        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.3.apk && (gh release delete v1.3.0 --yes || true) && gh release create v1.3.0 gunluk-vird-v1.3.apk --title "Gunluk Vird v1.3" --notes "Cevrimdisi font/ikon, ses tusuyla sayma, 2 ses modu, dinle, dunden kalan telafi, otomatik vakit, haftalik ozet, ozel titresim ve akordeon duzen"
+        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.4.apk && (gh release delete v1.4.0 --yes || true) && gh release create v1.4.0 gunluk-vird-v1.4.apk --title "Gunluk Vird v1.4" --notes "Modern ve minimalist ana sayfa tasarimi"
