@@ -34,7 +34,7 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v1.4.1 yayinla
+      - name: Release v1.4.2 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
-        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.4.1.apk && (gh release delete v1.4.1 --yes || true) && gh release create v1.4.1 gunluk-vird-v1.4.1.apk --title "Gunluk Vird v1.4.1" --notes "Yeni tesbih uygulama simgesi"
+        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.4.2.apk && (gh release delete v1.4.2 --yes || true) && gh release create v1.4.2 gunluk-vird-v1.4.2.apk --title "Gunluk Vird v1.4.2" --notes "Dua eden eller icinde namaz tesbihi uygulama simgesi"
