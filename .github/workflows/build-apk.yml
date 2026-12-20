@@ -34,7 +34,7 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v1.4.6 yayinla
+      - name: Release v1.4.7 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
-        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.4.6.apk && (gh release delete v1.4.6 --yes || true) && gh release create v1.4.6 gunluk-vird-v1.4.6.apk --title "Gunluk Vird v1.4.6 (Android Yerel Sesli Okuma)" --notes "Android yerel TextToSpeech sesli okuma motoru eklendi"
+        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.4.7.apk && (gh release delete v1.4.7 --yes || true) && gh release create v1.4.7 gunluk-vird-v1.4.7.apk --title "Gunluk Vird v1.4.7 (Erkek Hoca Sesi)" --notes "Agirbasli erkek hoca ses secimi ve ton ayari eklendi"
