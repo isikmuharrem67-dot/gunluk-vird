@@ -34,7 +34,7 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v1.4.4 yayinla
+      - name: Release v1.4.5 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
-        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.4.4.apk && (gh release delete v1.4.4 --yes || true) && gh release create v1.4.4 gunluk-vird-v1.4.4.apk --title "Gunluk Vird v1.4.4" --notes "Okunus ve meal dugmesi kaldirildi; Arapca metin, okunus, meal ve zikir tusu ayni ekranda acik"
+        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.4.5.apk && (gh release delete v1.4.5 --yes || true) && gh release create v1.4.5 gunluk-vird-v1.4.5.apk --title "Gunluk Vird v1.4.5" --notes "Sabit metin gorunumu (ic kaydirma kaldirildi) ve dengeli 2.45 satir araligi"
