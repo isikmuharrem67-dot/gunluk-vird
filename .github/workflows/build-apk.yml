@@ -34,7 +34,7 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v1.4.7 yayinla
+      - name: Release v1.5.0 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
-        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.4.7.apk && (gh release delete v1.4.7 --yes || true) && gh release create v1.4.7 gunluk-vird-v1.4.7.apk --title "Gunluk Vird v1.4.7 (Erkek Hoca Sesi)" --notes "Agirbasli erkek hoca ses secimi ve ton ayari eklendi"
+        run: cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.5.apk && (gh release delete v1.5.0 --yes || true) && gh release create v1.5.0 gunluk-vird-v1.5.apk --title "Gunluk Vird v1.5" --notes "Yapimci: Muharrem ISIK"
