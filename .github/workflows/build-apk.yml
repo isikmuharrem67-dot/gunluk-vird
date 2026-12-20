@@ -1,63 +1,36 @@
 name: Android APK Derle
-
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
-
 jobs:
   build-apk:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Depo dosyalarını al
-        uses: actions/checkout@v4
-
-      - name: Paketi çıkar
-        run: unzip -o gunluk-vird-mobil.zip
-
-      - name: Node.js 20 kur
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - name: Paketi cikar
+        run: base64 -d gunluk-vird-mobil.b64.txt > pkg.zip && unzip -o pkg.zip
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Java 17 kur
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
-      - name: Bağımlılıkları yükle
+      - name: Bagimliliklari yukle
         working-directory: gunluk-vird-mobil
         run: npm install
-
-      - name: Android projesini oluştur
+      - name: Android projesi olustur
         working-directory: gunluk-vird-mobil
-        run: |
-          npx cap add android
-          npx cap sync android
-
-      - name: Özel uygulama ikonunu uygula
+        run: npx cap add android && npx cap sync android
+      - name: Uygulama ikonunu uygula
         working-directory: gunluk-vird-mobil
-        run: |
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          for dir in android/app/src/main/res/mipmap-*; do
-            if [ -d "$dir" ]; then
-              cp www/icon-192.png "$dir/ic_launcher.png"
-              cp www/icon-192.png "$dir/ic_launcher_round.png"
-              cp www/icon-192.png "$dir/ic_launcher_foreground.png"
-            fi
-          done
-
-      - name: APK dosyasını derle
+        run: rm -rf android/app/src/main/res/mipmap-anydpi-v26 && for d in android/app/src/main/res/mipmap-*; do [ -d "$d" ] && cp www/icon-192.png "$d/ic_launcher.png" && cp www/icon-192.png "$d/ic_launcher_round.png" && cp www/icon-192.png "$d/ic_launcher_foreground.png"; done
+      - name: APK derle
         working-directory: gunluk-vird-mobil/android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: APK çıktısını yükle
-        uses: actions/upload-artifact@v4
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
         with:
           name: gunluk-vird-apk
           path: gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 30name: Android APK Derle
+          retention-days: 30
