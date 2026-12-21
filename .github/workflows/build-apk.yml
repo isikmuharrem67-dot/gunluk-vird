@@ -34,8 +34,8 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v1.8.0 yayinla
+      - name: Release v2.0.0 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v1.8.apk && (gh release delete v1.8.0 --yes || true) && gh release create v1.8.0 gunluk-vird-v1.8.apk --title "Gunluk Vird v1.8 (Dini Gunler, Kible, 6 Tema ve Istatistik)" --notes "Diyanet 2026-2027 dini gunler/kandiller, Kible pusulasi, 6 tema, gunluk/haftalik/aylik istatistikler ve en uzun seri"
+          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v2.0.apk && (gh release delete v2.0.0 --yes || true) && gh release create v2.0.0 gunluk-vird-v2.0.apk --title "Gunluk Vird v2.0 (Namaz, Vakitler ve Kuran-i Kerim)" --notes "5 vakit namaz ve kaza takibi, 81 il/ilce Diyanet namaz vakitleri, 114 sure Kuran-i Kerim okuyucu ve 30 cuz/604 sayfa hatim cizelgesi"
