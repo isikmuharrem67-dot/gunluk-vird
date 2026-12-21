@@ -34,9 +34,9 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v2.5.2 yayinla
+      - name: Release v2.6.0 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v2.5.2.apk && (gh release delete v2.5.2 --yes || true) && gh release create v2.5.2 gunluk-vird-v2.5.2.apk --title "Gunluk Vird v2.5.2 (Secavend Isaretleri)" --notes "Tum Kuran sayfalarina belirgin kirmizi secavend durak isaretleri (صلى، قلى، م، لا، ج، ∴، ۩) ve dokununca kural aciklamasi eklendi"
+          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v2.6.apk && (gh release delete v2.6.0 --yes || true) && gh release create v2.6.0 gunluk-vird-v2.6.apk --title "Gunluk Vird v2.6 (Diyanet Resmi API Destegi)" --notes "Takip & Ayarlar sekmesine Diyanet Acik Kaynak Kuran API baglantisi eklendi (anahtar girildiginde dogrudan resmi servisten ceker, bos ise %100 cevrimdisi paket calisir)"
           
