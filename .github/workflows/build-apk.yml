@@ -34,9 +34,9 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v2.4.0 yayinla
+      - name: Release v2.5.0 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v2.4.apk && (gh release delete v2.4.0 --yes || true) && gh release create v2.4.0 gunluk-vird-v2.4.apk --title "Gunluk Vird v2.4 (Diyanet Stili Mushaf)" --notes "Uclu cerceveli, kirmizi Lafzatullah ve secavend durakli, rozet ayet numarali Diyanet stili Mushaf sayfasi (Renkli Tecvid gecisiyle)"
+          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v2.5.apk && (gh release delete v2.5.0 --yes || true) && gh release create v2.5.0 gunluk-vird-v2.5.apk --title "Gunluk Vird v2.5 (100% Internetsiz Tam Surum)" --notes "Hatalar giderildi; 604 sayfa Kuran, Diyanet Meali, fontlar ve 81 il namaz vakitleri cevrimdisi eklendi"
           
