@@ -34,9 +34,8 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v2.7.0 yayinla
+      - name: Release v2.7.1 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v2.7.apk && (gh release delete v2.7.0 --yes || true) && gh release create v2.7.0 gunluk-vird-v2.7.apk --title "Gunluk Vird v2.7 (Gercek Basili Medine Mushafi)" --notes "Font dizgisi yerine orijinal basili Kral Fehd Kompleksi (KFGQPC / CC BY 4.0) 604 sayfa vektor Mushaf sayfalari varsayilan yapildi"
-          
+          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v2.7.1.apk && (gh release delete v2.7.1 --yes || true) && gh release create v2.7.1 gunluk-vird-v2.7.1.apk --title "Gunluk Vird v2.7.1 (Kuran Gorunumu Duzeltmesi)" --notes "Kuran sayfalarinin acilmasini engelleyen mushafColorStyle degisken hatasi duzeltildi"
