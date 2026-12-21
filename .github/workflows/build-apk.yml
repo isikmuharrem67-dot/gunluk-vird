@@ -34,8 +34,8 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v2.8.0 yayinla
+      - name: Release v2.9.0 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v2.8.apk && (gh release delete v2.8.0 --yes || true) && gh release create v2.8.0 gunluk-vird-v2.8.apk --title "Gunluk Vird v2.8 (Noto Naskh Arabic)" --notes "Noto Naskh Arabic hatti eklendi"
+          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v2.9.apk && (gh release delete v2.9.0 --yes || true) && gh release create v2.9.0 gunluk-vird-v2.9.apk --title "Günlük Vird v2.9 — Kur'an Sayfa Düzeltmesi ve Tam Ekran Okuma Modu" --notes "Kur'an Sayfa Düzeltmesi ve Tam Ekran Okuma Modu"
