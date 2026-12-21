@@ -36,8 +36,8 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v3.4.0 yayinla
+      - name: Release v3.5.0 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v3.4.apk && (gh release delete v3.4.0 --yes || true) && gh release create v3.4.0 gunluk-vird-v3.4.apk --title "Günlük Vird v3.4 — Gömülü Klasik Siyah Hat & Kırmızı Lafzatullah Mushaf" --notes "Gömülü Klasik Siyah Hat & Kırmızı Lafzatullah Mushaf"
+          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v3.5.apk && (gh release delete v3.5.0 --yes || true) && gh release create v3.5.0 gunluk-vird-v3.5.apk --title "Günlük Vird v3.5 — Büyük Puntolu ve Hatasız Klasik Mushaf Sayfaları" --notes "Büyük Puntolu ve Hatasız Klasik Mushaf Sayfaları"
