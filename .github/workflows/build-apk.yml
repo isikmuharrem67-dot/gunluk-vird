@@ -22,6 +22,8 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - name: Mushaf PNG araclari kur
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core && pip install weasyprint pypdfium2
       - name: Bagimliliklari yukle
         working-directory: gunluk-vird-mobil
         run: npm install
@@ -34,8 +36,8 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v3.0.0 yayinla
+      - name: Release v3.1.0 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v3.0.apk && (gh release delete v3.0.0 --yes || true) && gh release create v3.0.0 gunluk-vird-v3.0.apk --title "Günlük Vird v3.0 — Seçme & Namaz Sureleri (Gerçek Mushaf Fotoğrafı)" --notes "Seçme & Namaz Sureleri (Gerçek Mushaf Fotoğrafı)"
+          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v3.1.apk && (gh release delete v3.1.0 --yes || true) && gh release create v3.1.0 gunluk-vird-v3.1.apk --title "Günlük Vird v3.1 — Bilgisayar Baskılı Renkli Tecvidli Mushaf Fotoğrafları" --notes "Bilgisayar Baskılı Renkli Tecvidli Mushaf Fotoğrafları"
