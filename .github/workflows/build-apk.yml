@@ -36,8 +36,8 @@ jobs:
       - name: APK derle
         working-directory: gunluk-vird-mobil/android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Release v3.1.0 yayinla
+      - name: Release v3.2.0 yayinla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v3.1.apk && (gh release delete v3.1.0 --yes || true) && gh release create v3.1.0 gunluk-vird-v3.1.apk --title "Günlük Vird v3.1 — Bilgisayar Baskılı Renkli Tecvidli Mushaf Fotoğrafları" --notes "Bilgisayar Baskılı Renkli Tecvidli Mushaf Fotoğrafları"
+          cp gunluk-vird-mobil/android/app/build/outputs/apk/debug/app-debug.apk gunluk-vird-v3.2.apk && (gh release delete v3.2.0 --yes || true) && gh release create v3.2.0 gunluk-vird-v3.2.apk --title "Günlük Vird v3.2 — Tecvid Etiket Hatası Giderildi (Temiz Renkli Mushaf)" --notes "Tecvid Etiket Hatası Giderildi (Temiz Renkli Mushaf)"
